@@ -33,6 +33,12 @@ public class OperationResult<TResult> : OperationResult
         Message = string.Join(Environment.NewLine, errorMessages)
     });
 
+    public static OperationResult<TResult> Conflict(params string[] errorMessages) => new OperationResult<TResult>(new Error
+    {
+        Code = ErrorCode.Conflict,
+        Message = string.Join(Environment.NewLine, errorMessages)
+    });
+
     public static OperationResult<TResult> Success(TResult result) => new(result);
 
 

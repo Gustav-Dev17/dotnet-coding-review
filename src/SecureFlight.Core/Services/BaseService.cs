@@ -26,4 +26,43 @@ public class BaseService<TEntity>(IRepository<TEntity> repository) : IService<TE
             OperationResult<TEntity>.NotFound($"Entity with key values {string.Join(", ", keyValues)} was not found") :
             OperationResult<TEntity>.Success(entity);
     }
+
+    public async Task<OperationResult<TEntity>> CreateAsync(TEntity entity, params object[] keyValues)
+    {
+        var existing = await repository.GetByIdAsync(keyValues);
+
+        if (existing is not null)
+            return OperationResult<TEntity>.Conflict($"Entity with key values {string.Join(", ", keyValues)} already exists");
+
+        repository.Create(entity);
+        await repository.SaveChangesAsync();
+
+        return OperationResult<TEntity>.Success(entity);
+    }
+
+    public async Task<OperationResult<TEntity>> UpdateAsync(TEntity entity, params object[] keyValues)
+    {
+        var existing = await repository.GetByIdAsync(keyValues);
+
+        if (existing is null)
+            return OperationResult<TEntity>.NotFound($"Entity with key values {string.Join(", ", keyValues)} was not found");
+
+        repository.Update(entity);
+        await repository.SaveChangesAsync();
+
+        return OperationResult<TEntity>.Success(entity);
+    }
+
+    public async Task<OperationResult<TEntity>> DeleteAsync(params object[] keyValues)
+    {
+        var entity = await repository.GetByIdAsync(keyValues);
+
+        if (entity is null)
+            return OperationResult<TEntity>.NotFound($"Entity with key values {string.Join(", ", keyValues)} was not found");
+
+        repository.Delete(entity);
+        await repository.SaveChangesAsync();
+
+        return OperationResult<TEntity>.Success(entity);
+    }
 }

@@ -13,4 +13,12 @@ public interface IService<TEntity>
     Task<OperationResult<IReadOnlyList<TEntity>>> FilterAsync(Expression<Func<TEntity, bool>> predicate);
     
     Task<OperationResult<TEntity>> FindAsync(params object[] keyValues);
+
+    Task<OperationResult<TEntity>> CreateAsync(TEntity entity, params object[] keyValues);
+
+    Task<OperationResult<TEntity>> UpdateAsync(TEntity entity, params object[] keyValues);
+
+    Task<OperationResult<TEntity>> DeleteAsync(params object[] keyValues);
+
+
 }

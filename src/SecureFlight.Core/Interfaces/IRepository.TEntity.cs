@@ -8,13 +8,17 @@ namespace SecureFlight.Core.Interfaces;
 public interface IRepository<TEntity>
     where TEntity : class
 {
-    Task<IReadOnlyList<TEntity>> GetAllAsync();
-
-    Task<IReadOnlyList<TEntity>> FilterAsync(Expression<Func<TEntity, bool>> predicate);
+    TEntity Create(TEntity entity);
 
     TEntity Update(TEntity entity);
 
+    void Delete(TEntity entity);
+
+    Task<IReadOnlyList<TEntity>> GetAllAsync();
+
     Task<TEntity> GetByIdAsync(params object[] keyValues);
+
+    Task<IReadOnlyList<TEntity>> FilterAsync(Expression<Func<TEntity, bool>> predicate);
 
     Task<int> SaveChangesAsync();
 }

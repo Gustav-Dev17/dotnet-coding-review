@@ -10,6 +10,7 @@ public static class OperationResultExtensions
         {
             ErrorCode.BadRequest => 400,
             ErrorCode.NotFound => 404,
+            ErrorCode.Conflict => 409,
             _ => 500
         };
     }

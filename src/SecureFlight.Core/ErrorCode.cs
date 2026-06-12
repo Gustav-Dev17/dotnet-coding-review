@@ -3,6 +3,7 @@
     public enum ErrorCode
     {
         BadRequest,
-        NotFound
+        NotFound,
+        Conflict
     }
 }

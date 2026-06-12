@@ -1,4 +1,6 @@
-﻿namespace SecureFlight.Core;
+﻿using System;
+
+namespace SecureFlight.Core;
 
 public class OperationResult
 {
@@ -32,4 +34,5 @@ public class OperationResult
     {
         return new OperationResult(value);
     }
+
 }

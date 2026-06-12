@@ -22,6 +22,13 @@ public class BaseRepository<TEntity>(SecureFlightDbContext context)
         return await context.Set<TEntity>().AsNoTracking().Where(predicate).ToListAsync();
     }
 
+    public TEntity Create(TEntity entity)
+    {
+        var entry = context.Entry(entity);
+        entry.State = EntityState.Added;
+        return entity;
+    }
+
     public TEntity Update(TEntity entity)
     {
         var entry = context.Entry(entity);
@@ -29,9 +36,20 @@ public class BaseRepository<TEntity>(SecureFlightDbContext context)
         return entity;
     }
 
+    public void Delete(TEntity entity)
+    {
+        var entry = context.Entry(entity);
+        entry.State = EntityState.Deleted;
+    }
+
     public async Task<TEntity> GetByIdAsync(params object[] keyValues)
     {
-        return await context.Set<TEntity>().FindAsync(keyValues);
+        var entity = await context.Set<TEntity>().FindAsync(keyValues);
+
+        if (entity is not null)
+            context.Entry(entity).State = EntityState.Detached;
+
+        return entity;
     }
 
     public async Task<int> SaveChangesAsync() => await context.SaveChangesAsync();
